@@ -1,0 +1,2 @@
+SELECT OrderID,CustomerName, TRIM(value) AS Product FROM ProductDetail CROSS JOIN JSON_TABLE(CONCAT('["', REPLACE(Products, ',', '","'), '"]'),"$[*]" COLUMNS (value VARCHAR(50) PATH "$")) AS jt;
+INSERT INTO Orders VALUES(101, 'John Doe'),(102, 'Jane Smith'),(103, 'Emily Clark'); INSERT INTO OrderProducts VALUES(101, 'Laptop', 2),(101, 'Mouse', 1),(102, 'Tablet', 3),(102, 'Keyboard', 1),(102, 'Mouse', 2),(103, 'Phone', 1);
